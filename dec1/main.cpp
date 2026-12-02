@@ -1,29 +1,11 @@
-#include <fstream>
+#include "../input_handler.h"
 #include <iostream>
 #include <map>
-#include <sstream>
 #include <string>
 #include <vector>
 #include <algorithm>
 
-std::string read_input(){
-    std::ifstream inputFile("input");
-    std::stringstream ss;
-    ss << inputFile.rdbuf();
-    return ss.str();
-}
-
-std::vector<int> splitStringByLineToInt(std::string content){
-    std::vector<int> intVector;
-    int pos = 0;
-    while ((pos = content.find("\n")) != std::string::npos) { // Finds newlines until the string is done
-        intVector.push_back(stoi(content.substr(0, pos)));
-        content.erase(0, pos + 1); // Deletes already converted parts
-    }
-    return intVector;
-}
-
-std::map<int, int> countAppearances (std::vector<int> numbers){
+std::map<int, int> count_appearances (std::vector<int> numbers){
     std::map<int,int> appearances;
     for (int number : numbers){
             appearances[number] += 1;
@@ -31,17 +13,16 @@ std::map<int, int> countAppearances (std::vector<int> numbers){
     return appearances;
 }
 
-
 int main() {
-    std::string content = read_input();
+    std::string content = read_input("input");
 
-    std::vector<int> numbers = splitStringByLineToInt(content);
+    std::vector<int> numbers = split_string_by_line(content);
 
-    std::map<int,int> appearances = countAppearances(numbers);
+    std::map<int,int> appearances = count_appearances(numbers);
 
     // Convert to vector of pairs to sort
     std::vector<std::pair<int,int>> sorted(appearances.begin(), appearances.end());
-    std::sort(sorted.begin(), sorted.end(), [](std::pair<int,int> a, std::pair<int,int> b){ return a.second > b.second; });
+    std::sort(sorted.begin(), sorted.end(), [](std::pair<int,int> a, std::pair<int,int> b){ return a.second < b.second; });
 
     for (auto& [value, count] : sorted){
         std::cout << value << ":" << count << "\n";
