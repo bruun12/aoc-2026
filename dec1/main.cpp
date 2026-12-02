@@ -23,16 +23,12 @@ std::vector<int> splitStringByLineToInt(std::string content){
     return intVector;
 }
 
-std::map<int, int> countAppearences (std::vector<int> numbers){
-    std::map<int,int> appearences;
+std::map<int, int> countAppearances (std::vector<int> numbers){
+    std::map<int,int> appearances;
     for (int number : numbers){
-        if (appearences.find(number)->second == 0){
-            appearences[number] = 1;
-        } else {
-            appearences[number] += 1;
-        }
+            appearances[number] += 1;
     }
-    return appearences;
+    return appearances;
 }
 
 
@@ -41,11 +37,11 @@ int main() {
 
     std::vector<int> numbers = splitStringByLineToInt(content);
 
-    std::map<int,int> appearances = countAppearences(numbers);
+    std::map<int,int> appearances = countAppearances(numbers);
 
     // Convert to vector of pairs to sort
     std::vector<std::pair<int,int>> sorted(appearances.begin(), appearances.end());
-    std::sort(sorted.begin(), sorted.end(), [](std::pair<int,int> a, std::pair<int,int> b){ return a.second < b.second; });
+    std::sort(sorted.begin(), sorted.end(), [](std::pair<int,int> a, std::pair<int,int> b){ return a.second > b.second; });
 
     for (auto& [value, count] : sorted){
         std::cout << value << ":" << count << "\n";

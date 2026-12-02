@@ -1,6 +1,6 @@
-#include <fstream>
+#include "../input_handler.h"
 #include <iostream>
-#include <sstream>
+#include <string>
 
 std::string rearrange(std::string ogStr){
     std::string newStr = "";
@@ -12,15 +12,11 @@ std::string rearrange(std::string ogStr){
             }
         }
     }
-
     return newStr;
 }
 
 int main() {
-    std::ifstream inputFile("input");
-    std::stringstream ss;
-    ss << inputFile.rdbuf();
-    std::string contents = ss.str();
+    std::string contents = read_input("input");
 
     std::string repeatedString = "roygbv";
     int repeatedStringSize = repeatedString.size();
