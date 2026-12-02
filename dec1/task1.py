@@ -12,17 +12,11 @@ def convert_input():
 def count_appearence(numbers):
     return Counter(numbers)
 
-
 def main():
     numbers = convert_input()
     numbers_counted = count_appearence(numbers)
 
-
     print(812*367*871)
-
-
-
-
 
 if __name__ == "__main__":
     main()
