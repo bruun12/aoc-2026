@@ -1,22 +1,18 @@
+#include <cstdio>
+#include <exception>
 #include <string>
 #include <fstream>
-#include <sstream>
+#include <iterator>
 #include <vector>
+
 
 std::string read_input(std::string path){
     std::ifstream inputFile(path);
-    if (!inputFile) throw std::runtime_error("could not open " + path);
-    std::stringstream ss;
-    ss << inputFile.rdbuf();
-    return ss.str();
+    return {std::istream_iterator<char>(inputFile), std::istream_iterator<char>()};
 }
 
-std::vector<int> split_string_by_line(std::string content){
-    std::vector<int> out;
-    int pos = 0;
-    while ((pos = content.find("\n")) != std::string::npos) { // Finds newlines until the string is done
-        out.push_back(stoi(content.substr(0, pos)));
-        content.erase(0, pos + 1); // Deletes already converted parts
-    }
-    return out;
+template<typename T>
+std::vector<T> read_input(std::string path){
+    std::ifstream inputFile(path);
+    return {std::istream_iterator<T>(inputFile), std::istream_iterator<T>()};
 }

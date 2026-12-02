@@ -14,9 +14,7 @@ std::map<int, int> count_appearances (std::vector<int> numbers){
 }
 
 int main() {
-    std::string content = read_input("input");
-
-    std::vector<int> numbers = split_string_by_line(content);
+    std::vector<int> numbers = read_input<int>("input");
 
     std::map<int,int> appearances = count_appearances(numbers);
 
