@@ -24,10 +24,6 @@ int square_checker(std::vector<std::string> lines, std::pair<int, int> coor){
 
                 if (lines[p3.first][p3.second] == '#' && lines[p4.first][p4.second] == '#'){
                     count += 1;
-                    std::cout << "coor{" << coor.first << "." << coor.second << "}\n";
-                    std::cout << "(row,col){" << row << "." << col << "}\n";
-                    std::cout << "p3{" << p3.first << "." << p3.second << "}\n";
-                    std::cout << "p4{" << p4.first << "." << p4.second << "}\n\n";
                 }
             }
         }
